@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solana Rug-Shield &amp; Safe Swap</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --surface: #111827;
+      --surface-2: #161f30;
+      --border: #243044;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #14f195;
+      --violet: #9945ff;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 356px;
+      min-height: 410px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(20, 241, 149, 0.8);
+    }
+    .brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(20, 241, 149, 0.14);
+      border: 1px solid rgba(20, 241, 149, 0.4);
+      color: var(--emerald);
+    }
+    main {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+    }
+    .ca-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .ca-input:focus {
+      outline: 2px solid rgba(20, 241, 149, 0.45);
+      border-color: var(--emerald);
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #090d14;
+    }
+    .btn-primary:hover {
+      background: #4ef7b0;
+      color: #090d14;
+    }
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .presets-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-safe { border-color: rgba(20, 241, 149, 0.45); }
+    .card-caution { border-color: rgba(245, 158, 11, 0.48); }
+    .card-high { border-color: rgba(244, 63, 94, 0.55); }
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .token-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .verdict-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .pill-safe { background: rgba(20, 241, 149, 0.16); color: var(--emerald); border: 1px solid rgba(20, 241, 149, 0.42); }
+    .pill-caution { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+    .pill-high { background: rgba(244, 63, 94, 0.18); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.52); }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .score-caution { color: var(--amber); }
+    .score-high { color: var(--rose); }
+    .score-denom {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #14f195);
+    }
+    .bar-caution { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .bar-high { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .metric {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+    .metric-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .val-ok { color: var(--emerald); }
+    .val-warn { color: var(--amber); }
+    .val-danger { color: var(--rose); }
+    .flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .flag-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .swap-cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--emerald), var(--violet));
+      color: #090d14;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .swap-cta:hover { filter: brightness(1.08); }
+    .status {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 6px;
+    }
+    .status-err { color: var(--rose); }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
+    .qlink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 7px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .qlink:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .foot-note {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand-wrap">
+      <span class="dot"></span>
+      <span class="brand">Solana Rug-Shield</span>
+    </div>
+    <span class="badge">JUPITER V2</span>
+  </header>
+  <main>
+    <form id="scan-form" class="search-row" autocomplete="off">
+      <input id="mint-input" class="ca-input" type="text" placeholder="Paste Solana SPL mint (CA)..." spellcheck="false" autocomplete="off">
+      <button id="scan-btn" class="btn btn-primary" type="submit">Scan</button>
+    </form>
+    <div class="presets" aria-label="Token Presets">
+      <span class="presets-label">Presets:</span>
+      <button class="preset-btn" type="button" data-mint="So11111111111111111111111111111111111111112">SOL</button>
+      <button class="preset-btn" type="button" data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+      <button class="preset-btn" type="button" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+      <button class="preset-btn" type="button" data-mint="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+    </div>
+    <section id="result-box" class="card" aria-live="polite">
+      <div class="status">Select a preset or paste any Solana CA to run a live Rug-Shield check.</div>
+    </section>
+    <nav class="quick-links" aria-label="Quick Links">
+      <a class="qlink" href="https://swap.monis.dpdns.org/" target="_blank" rel="noopener noreferrer">⚡ Safe Swap</a>
+      <a class="qlink" href="https://route.monis.dpdns.org/" target="_blank" rel="noopener noreferrer">🌉 AgentRoute</a>
+      <a class="qlink" href="https://sharp.monis.dpdns.org/?tab=copy" target="_blank" rel="noopener noreferrer">🐋 Copy Whales</a>
+    </nav>
+    <div class="foot-note">Non-custodial · Transparent 0.50% Jupiter fee · Zero data collection</div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

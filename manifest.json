@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Solana Rug-Shield & Safe Swap Overlay",
+  "short_name": "Solana Rug-Shield",
+  "version": "1.0.0",
+  "description": "Live Solana SPL token rug-check overlay (Mint/Freeze authority, liquidity & score) with 1-click Jupiter Safe Swap on DexScreener, Solscan, Birdeye & Pump.fun.",
+  "homepage_url": "https://swap.monis.dpdns.org/",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://swap.monis.dpdns.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Solana Rug-Shield & Safe Swap",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://dexscreener.com/solana/*",
+        "https://solscan.io/token/*",
+        "https://birdeye.so/token/*",
+        "https://pump.fun/coin/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "solana-rug-shield@monis.dpdns.org",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
