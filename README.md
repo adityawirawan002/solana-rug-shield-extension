@@ -2,6 +2,29 @@
 
 Zero-dependency Manifest V3 browser extension that overlays live Solana SPL token safety verdicts (**Mint Authority**, **Freeze Authority**, **Liquidity**, **24h Volume**, and **0–100 Rug-Shield Score**) directly on **DexScreener**, **Solscan**, **Birdeye**, and **Pump.fun**, with a 1-click **⚡ Safe Swap (Jupiter)** handoff to [swap.monis.dpdns.org](https://swap.monis.dpdns.org/).
 
+> **⚡ Instant Zero-Install Web Terminal:** Want to rug-check & swap on Solana right now without installing an extension? Open [**swap.monis.dpdns.org**](https://swap.monis.dpdns.org/) (live Solana Rug-Shield + Jupiter Ultra V2 Safe Swap).
+
+## Quick Install (Chrome, Brave, Edge & Firefox — 30 Seconds)
+
+**1-Click Release Downloads ([`releases/latest`](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest)):**
+- **Chrome / Brave / Edge / Arc (MV3 ZIP):** [Download `solana-rug-shield-overlay-chrome.zip`](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest/download/solana-rug-shield-overlay-chrome.zip)
+- **Firefox (MV3 ZIP):** [Download `solana-rug-shield-overlay-firefox.zip`](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest/download/solana-rug-shield-overlay-firefox.zip)
+
+### 3-Step Chrome / Brave / Edge Install (Unpacked)
+1. Download and unzip [`solana-rug-shield-overlay-chrome.zip`](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest/download/solana-rug-shield-overlay-chrome.zip).
+2. Open `chrome://extensions` and toggle **Developer mode** ON.
+3. Click **Load unpacked**, select the unzipped folder, and open any Solana token on DexScreener, Solscan, Birdeye, or Pump.fun.
+
+### 3-Step Firefox Install
+1. Download [`solana-rug-shield-overlay-firefox.zip`](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest/download/solana-rug-shield-overlay-firefox.zip).
+2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on...**.
+3. Select the downloaded ZIP (or `manifest.json` if unzipped) and visit any supported Solana token page.
+
+### Companion AI-Agent MCP & Interactive Playground
+- **MCP Server (Claude Code / Cursor / Windsurf / OpenClaw):** `npx @moni73/solana-rug-swap-mcp@1.0.1`
+- **Interactive Playground & Docs:** [https://adityawirawan002.github.io/solana-rug-swap-mcp/](https://adityawirawan002.github.io/solana-rug-swap-mcp/)
+- **Zero-Install Web Fallback:** [https://swap.monis.dpdns.org/](https://swap.monis.dpdns.org/)
+
 ## Features
 
 - **Automatic Solana SPL Overlay** on:
@@ -45,11 +68,12 @@ This builds deterministic archives in `dist/`:
 
 ## Ecosystem & Agent MCP
 
-- **Solana Safe Swap Web Terminal**: [https://swap.monis.dpdns.org/](https://swap.monis.dpdns.org/)
-- **Solana Rug-Swap MCP Docs & Live Demo**: [https://adityawirawan002.github.io/solana-rug-swap-mcp/](https://adityawirawan002.github.io/solana-rug-swap-mcp/)
-- **Run the MCP Server (Claude / Cursor / Windsurf)**:
+- **Solana Safe Swap Web Terminal (Zero-Install Fallback)**: [https://swap.monis.dpdns.org/](https://swap.monis.dpdns.org/)
+- **Latest Release ZIPs (Chrome & Firefox MV3)**: [https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest](https://github.com/adityawirawan002/solana-rug-shield-extension/releases/latest)
+- **Solana Rug-Swap MCP Docs & Interactive Playground**: [https://adityawirawan002.github.io/solana-rug-swap-mcp/](https://adityawirawan002.github.io/solana-rug-swap-mcp/)
+- **Run the Companion MCP Server (Claude / Cursor / Windsurf / OpenClaw)**:
   ```bash
-  npx @moni73/solana-rug-swap-mcp
+  npx @moni73/solana-rug-swap-mcp@1.0.1
   ```
 
 ## License
